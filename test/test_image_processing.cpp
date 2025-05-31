@@ -45,6 +45,7 @@ bool readPPM(const std::string& filename, std::vector<std::vector<std::array<int
     return true;
 }
 
+// 1)
 /**
  * @test PPMImageCheck
  * @brief Tests grayscale conversion on a real PPM image file
@@ -77,6 +78,7 @@ TEST(GrayscaleTest, PPMImageCheck) {
             EXPECT_EQ(result[i][j], correct_result[i][j]);
 }
 
+// 2)
 /**
  * @test RedChannelConversion
  * @brief Tests red channel extraction method
@@ -96,6 +98,7 @@ TEST(GrayscaleTest, RedChannelConversion) {
     EXPECT_EQ(result[0][0], 255); // Red channel only
 }
 
+// 3)
 /**
  * @test LuminosityConversion
  * @brief Tests perceptual luminosity-based conversion
@@ -115,6 +118,7 @@ TEST(GrayscaleTest, LuminosityConversion) {
     EXPECT_EQ(result[0][0], 255); // White pixel, should remain max gray
 }
 
+// 4)
 /**
  * @test AverageConversion
  * @brief Tests arithmetic mean conversion method
@@ -134,6 +138,7 @@ TEST(GrayscaleTest, AverageConversion) {
     EXPECT_EQ(result[0][0], (30 + 90 + 150) / 3); // Arithmetic mean
 }
 
+// 5)
 /**
  * @test LightnessConversion
  * @brief Tests lightness method conversion
@@ -155,6 +160,7 @@ TEST(GrayscaleTest, LightnessConversion) {
     EXPECT_EQ(result[0][0], correct_result[0][0]); // Lightness method
 }
 
+// 6)
 /**
  * @test LightnessBlack
  * @brief Tests lightness method with pure black input
@@ -176,6 +182,7 @@ TEST(GrayscaleTest, LightnessBlack) {
     EXPECT_EQ(result[0][0], expected[0][0]);
 }
 
+// 7)
 /**
  * @test LightnessWhite
  * @brief Tests lightness method with pure white input
@@ -197,6 +204,7 @@ TEST(GrayscaleTest, LightnessWhite) {
     EXPECT_EQ(result[0][0], expected[0][0]);
 }
 
+// 8)
 /**
  * @test AveragePureRed
  * @brief Tests average method with pure red input
@@ -219,6 +227,7 @@ TEST(GrayscaleTest, AveragePureRed) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 9)
 /**
  * @test AveragePureGreen
  * @brief Tests average method with pure green input
@@ -241,6 +250,7 @@ TEST(GrayscaleTest, AveragePureGreen) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 10)
 /**
  * @test AveragePureBlue
  * @brief Tests average method with pure blue input
@@ -263,6 +273,7 @@ TEST(GrayscaleTest, AveragePureBlue) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 11)
 /**
  * @test LuminosityPureRed
  * @brief Tests luminosity method with pure red input
@@ -284,6 +295,7 @@ TEST(GrayscaleTest, LuminosityPureRed) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 12)
 /**
  * @test LuminosityPureGreen
  * @brief Tests luminosity method with pure green input
@@ -305,6 +317,7 @@ TEST(GrayscaleTest, LuminosityPureGreen) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 13)
 /**
  * @test LuminosityPureBlue
  * @brief Tests luminosity method with pure blue input
@@ -326,6 +339,7 @@ TEST(GrayscaleTest, LuminosityPureBlue) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 14)
 /**
  * @test RootMeanSquareConversion
  * @brief Tests root mean square (RMS) conversion method
@@ -347,6 +361,7 @@ TEST(GrayscaleTest, RootMeanSquareConversion) {
     EXPECT_EQ(result[0][0], correct_result[0][0]); // RootMeanSquare method
 }
 
+// 15)
 /**
  * @test RootMeanSquarePureRed
  * @brief Tests RMS method with pure red input
@@ -365,6 +380,7 @@ TEST(GrayscaleTest, RootMeanSquarePureRed) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 16)
 /**
  * @test RootMeanSquarePureGreen
  * @brief Tests RMS method with pure green input
@@ -383,6 +399,7 @@ TEST(GrayscaleTest, RootMeanSquarePureGreen) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 17)
 /**
  * @test RootMeanSquarePureBlue
  * @brief Tests RMS method with pure blue input
@@ -401,6 +418,7 @@ TEST(GrayscaleTest, RootMeanSquarePureBlue) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 18)
 /**
  * @test GreenChannelConversion
  * @brief Tests green channel extraction method
@@ -421,6 +439,7 @@ TEST(GrayscaleTest, GreenChannelConversion) {
     EXPECT_EQ(result[0][0], correct_result[0][0]); // GreenChannel method
 }
 
+// 19)
 /**
  * @test BlueChannelConversion
  * @brief Tests blue channel extraction method
@@ -441,6 +460,7 @@ TEST(GrayscaleTest, BlueChannelConversion) {
     EXPECT_EQ(result[0][0], correct_result[0][0]); // BlueChannel method
 }
 
+// 20)
 /**
  * @test DimensionConversion
  * @brief Tests proper handling of image dimensions
@@ -463,6 +483,7 @@ TEST(GrayscaleTest, DimensionConversion) {
     EXPECT_EQ(result[0].size(), dim); // Check column count
 }
 
+// 21)
 /**
  * @test InvalidRGBConversion
  * @brief Tests handling of out-of-range RGB values (above 255)
@@ -484,6 +505,7 @@ TEST(GrayscaleTest, InvalidRGBConversion) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 22)
 /**
  * @test InvalidNegRGBConversion
  * @brief Tests handling of negative RGB values
@@ -505,6 +527,7 @@ TEST(GrayscaleTest, InvalidNegRGBConversion) {
     EXPECT_EQ(result[0][0], correct_result[0][0]);
 }
 
+// 23)
 /**
  * @test InvalidNegRGBConversion
  * @brief Tests handling of negative RGB values
